@@ -1,0 +1,45 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityRole>
+
+@{
+    ViewData["Title"] = "Manage Roles";
+}
+
+<div class="card shadow-sm p-4 my-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="text-primary mb-0">System Roles</h2>
+            <small class="text-muted">🔒 Restricted: Admin Only</small>
+        </div>
+        <a asp-action="AddRole" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add New Role
+        </a>
+    </div>
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Role ID</th>
+                <th>Role Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var role in Model)
+            {
+                <tr>
+                    <td><code>@role.Id</code></td>
+                    <td>
+                        <span class="badge bg-info text-dark fs-6">@role.Name</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

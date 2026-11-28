@@ -1,0 +1,23 @@
+@model Student
+
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label fw-bold"></label>
+    <input asp-for="Name" class="form-control" placeholder="Enter student name" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Salary" class="form-label fw-bold"></label>
+    <input asp-for="Salary" class="form-control" placeholder="Enter salary (e.g. 10000)" />
+    <span asp-validation-for="Salary" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DepartmentId" class="form-label fw-bold"></label>
+    <select asp-for="DepartmentId" asp-items="ViewBag.DeptList" class="form-select">
+        <option value="">-- Select Department --</option>
+    </select>
+    <span asp-validation-for="DepartmentId" class="text-danger"></span>
+</div>

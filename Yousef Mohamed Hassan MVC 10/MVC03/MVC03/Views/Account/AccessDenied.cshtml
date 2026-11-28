@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="card shadow border-danger p-4">
+            <h1 class="text-danger">Access Denied</h1>
+            <p class="lead">You do not have permission to view this resource.</p>
+            <div>
+                <a asp-action="Index" asp-controller="Home" class="btn btn-outline-primary">Return to Home</a>
+                <a asp-action="Login" asp-controller="Account" class="btn btn-primary ms-2">Login with another account</a>
+            </div>
+        </div>
+    </div>
+</div>
