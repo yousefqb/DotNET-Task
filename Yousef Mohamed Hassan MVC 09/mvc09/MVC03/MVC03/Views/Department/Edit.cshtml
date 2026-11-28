@@ -1,0 +1,27 @@
+@model Department
+
+@{
+    ViewData["Title"] = "Edit Department";
+}
+
+<div class="card shadow-sm p-4 my-3">
+    <h2 class="text-primary mb-3">Edit Department</h2>
+    <hr />
+
+    <form asp-action="SaveEdit" asp-controller="Department" asp-route-id="@Model?.Id" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <partial name="_DepartmentForm" model="Model" />
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+                <i class="bi bi-save"></i> Save Changes
+            </button>
+            <a asp-action="Index" asp-controller="Department" class="btn btn-secondary ms-2">Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
