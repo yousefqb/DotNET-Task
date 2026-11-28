@@ -1,0 +1,79 @@
+{
+  "info": {
+    "_postman_id": "b2c3d4e5-f6a7-4890-bcde-f01234567890",
+    "name": "Assignment01API - SD Courses",
+    "description": "Postman Collection for testing all SD Courses endpoints (`get`, `getById`, `couseByName`, `post`, `put`, `deleteCourse`).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5094",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "get - Get All Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/Course"
+      }
+    },
+    {
+      "name": "getById - Get Course By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/Course/1"
+      }
+    },
+    {
+      "name": "couseByName - Get Course By Name",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/Course/CSharp"
+      }
+    },
+    {
+      "name": "post - Add Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"crs_name\": \"LINQ\",\n  \"crs_desc\": \"Language Integrated Query and EF Core\",\n  \"duration\": 35\n}"
+        },
+        "url": "{{baseUrl}}/api/Course"
+      }
+    },
+    {
+      "name": "put - Update Course",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"crs_name\": \"CSharp\",\n  \"crs_desc\": \"Advanced C# and OOP\",\n  \"duration\": 65\n}"
+        },
+        "url": "{{baseUrl}}/api/Course/1"
+      }
+    },
+    {
+      "name": "deleteCourse - Delete Course",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/Course/3"
+      }
+    }
+  ]
+}

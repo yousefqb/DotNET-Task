@@ -1,0 +1,127 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+    "name": "Task02API - Department & Courses Documentation",
+    "description": "# Task02API Documentation\n\nASP.NET Core Web API (.NET 8) demonstrating how to return each **Department's Name** and its **Number of Courses** using two approaches:\n\n1. **Customize Serialization Options** (`GET /api/Department/CountBySerialization`)\n2. **Using DTO** (`GET /api/Department/CountByDTO`)\n\n## Database Schema\n- **Department**: `stID` (PK), `Name`\n- **Courses**: `Id` (PK), `Name`, `DepartmentId` (FK -> `Department.stID`)\n\n## Base URL\n`{{baseUrl}}` defaults to `http://localhost:5093`",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5093",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Department Courses Count (Serialization Options)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/Department/CountBySerialization",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Department",
+            "CountBySerialization"
+          ]
+        },
+        "description": "### Way 1: Customize Serialization Options\n\nReturns each department's name and the number of courses in it by customizing `JsonSerializerOptions` with `ReferenceHandler.IgnoreCycles` and a custom `DepartmentCoursesCountConverter` (`JsonConverter<Department>`).\n\n- **Method:** `GET`\n- **Route:** `/api/Department/CountBySerialization`\n- **Response:** `200 OK` JSON array of `{ deptName, coursesCount }`"
+      },
+      "response": [
+        {
+          "name": "200 OK - Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/CountBySerialization",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "CountBySerialization"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[\n  {\n    \"deptName\": \"CS\",\n    \"coursesCount\": 3\n  },\n  {\n    \"deptName\": \"IS\",\n    \"coursesCount\": 2\n  },\n  {\n    \"deptName\": \"IT\",\n    \"coursesCount\": 1\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get Department Courses Count (DTO)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/Department/CountByDTO",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "Department",
+            "CountByDTO"
+          ]
+        },
+        "description": "### Way 2: Using DTO\n\nReturns each department's name and the number of courses in it by mapping `Department` entities (with `.Include(d => d.Courses)`) into `DeptDetailsDTO` (`DeptName`, `CoursesCount`).\n\n- **Method:** `GET`\n- **Route:** `/api/Department/CountByDTO`\n- **Response:** `200 OK` JSON array of `{ deptName, coursesCount }`"
+      },
+      "response": [
+        {
+          "name": "200 OK - Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/CountByDTO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "CountByDTO"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[\n  {\n    \"deptName\": \"CS\",\n    \"coursesCount\": 3\n  },\n  {\n    \"deptName\": \"IS\",\n    \"coursesCount\": 2\n  },\n  {\n    \"deptName\": \"IT\",\n    \"coursesCount\": 1\n  }\n]"
+        }
+      ]
+    }
+  ]
+}

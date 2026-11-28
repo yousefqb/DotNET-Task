@@ -1,0 +1,22 @@
+[
+  {
+    "ContainingType": "Task02API.Controllers.DepartmentController",
+    "Method": "GetDeptDetailsByDTO",
+    "RelativePath": "api/Department/CountByDTO",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Task02API.Controllers.DepartmentController",
+    "Method": "GetDeptDetailsBySerialization",
+    "RelativePath": "api/Department/CountBySerialization",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\YUSSEF\\Desktop\\New folder\\Yousef Mohamed Hassan Task_API 01\\api 02\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A045C5E5-4DA4-4118-AB78-1137637F1F13}|Task02API\\Task02API.csproj|c:\\users\\yussef\\desktop\\new folder\\yousef mohamed hassan task_api 01\\api 02\\task02api\\controllers\\departmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A045C5E5-4DA4-4118-AB78-1137637F1F13}|Task02API\\Task02API.csproj|solutionrelative:task02api\\controllers\\departmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DepartmentController.cs",
+              "DocumentMoniker": "C:\\Users\\YUSSEF\\Desktop\\New folder\\Yousef Mohamed Hassan Task_API 01\\api 02\\Task02API\\Controllers\\DepartmentController.cs",
+              "RelativeDocumentMoniker": "Task02API\\Controllers\\DepartmentController.cs",
+              "ToolTip": "C:\\Users\\YUSSEF\\Desktop\\New folder\\Yousef Mohamed Hassan Task_API 01\\api 02\\Task02API\\Controllers\\DepartmentController.cs",
+              "RelativeToolTip": "Task02API\\Controllers\\DepartmentController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T01:07:14.833Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
